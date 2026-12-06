@@ -1,0 +1,68 @@
+{
+    "project": "Integrated Network Security System",
+    "module": "Security Analysis",
+    "scan_date": "2026-12-06T23:40:46",
+    "total_findings": 6,
+    "statistics": {
+        "High": 1,
+        "Medium": 1,
+        "Low": 0,
+        "Unknown": 4
+    },
+    "findings": [
+        {
+            "port": 135,
+            "service": "msrpc",
+            "version": "Microsoft Windows RPC",
+            "risk": "Unknown",
+            "problem": "No specific security rule is configured for this port.",
+            "recommendation": "Review the service, version, configuration and access restrictions.",
+            "ip_address": "127.0.0.1"
+        },
+        {
+            "port": 445,
+            "service": "microsoft-ds",
+            "version": "Unknown",
+            "risk": "High",
+            "problem": "SMB exposure may allow unauthorized network access.",
+            "recommendation": "Restrict SMB access and disable SMBv1.",
+            "ip_address": "127.0.0.1"
+        },
+        {
+            "port": 902,
+            "service": "vmware-auth",
+            "version": "VMware Authentication Daemon 1.10",
+            "risk": "Unknown",
+            "problem": "No specific security rule is configured for this port.",
+            "recommendation": "Review the service, version, configuration and access restrictions.",
+            "ip_address": "127.0.0.1"
+        },
+        {
+            "port": 912,
+            "service": "vmware-auth",
+            "version": "VMware Authentication Daemon 1.0",
+            "risk": "Unknown",
+            "problem": "No specific security rule is configured for this port.",
+            "recommendation": "Review the service, version, configuration and access restrictions.",
+            "ip_address": "127.0.0.1"
+        },
+        {
+            "port": 1001,
+            "service": "webpush",
+            "version": "Unknown",
+            "risk": "Unknown",
+            "problem": "No specific security rule is configured for this port.",
+            "recommendation": "Review the service, version, configuration and access restrictions.",
+            "ip_address": "127.0.0.1"
+        },
+        {
+            "port": 3306,
+            "service": "mysql",
+            "version": "MySQL 8.0.42",
+            "risk": "Medium",
+            "problem": "MySQL may be exposed to unauthorized connections.",
+            "recommendation": "Allow database access only from trusted hosts.",
+            "ip_address": "127.0.0.1"
+        }
+    ]
+}

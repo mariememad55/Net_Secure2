@@ -1,11 +1,29 @@
 
 import nmap
 import ipaddress
+import shutil
+import os
+
+
+def get_nmap_scanner():
+
+    # First, check if Nmap path is provided by the user
+    nmap_path = os.environ.get("NMAP_PATH")
+
+    # If not provided, search in system PATH
+    if not nmap_path:
+        nmap_path = shutil.which("nmap")
+
+    if not nmap_path or not os.path.isfile(nmap_path):
+        raise FileNotFoundError(
+            "Nmap was not found. Install Nmap and add it to PATH "
+            "or set the NMAP_PATH environment variable."
+        )
+
+    return nmap.PortScanner(nmap_search_path=(nmap_path,))
 
 
 def scan_target(target_ip):
-
-    scanner = nmap.PortScanner()
 
     scan_results = {
         "ip": target_ip,
@@ -16,6 +34,9 @@ def scan_target(target_ip):
     try:
         # Validate IP Address
         ipaddress.ip_address(target_ip)
+
+        # Create Nmap scanner
+        scanner = get_nmap_scanner()
 
         print(f"Scanning {target_ip}... Please wait.")
 
